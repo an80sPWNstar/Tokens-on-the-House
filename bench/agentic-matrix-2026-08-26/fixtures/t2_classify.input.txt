@@ -1,0 +1,24 @@
+1. add retry with backoff to the s3 uploader
+2. correct off-by-one in pagination cursor
+3. bump eslint from 8.4 to 9.1
+4. rewrite the scheduler to use a heap instead of a sorted array, no behavior change
+5. document the webhook payload fields
+6. handle null customer_id instead of throwing
+7. add integration test for the refund path
+8. remove trailing whitespace in the templates
+9. cache the compiled regex at module load
+10. new CLI flag --dry-run for the migrator
+11. fix crash when the config file is empty
+12. update the README install steps for windows
+13. extract the token parser into its own module
+14. add p99 latency histogram to the metrics exporter
+15. pin the postgres image to 16.3
+16. stop double-charging when the webhook is delivered twice
+17. reformat everything with prettier
+18. cover the expiry edge case in auth tests
+19. speed up the nightly report by batching the queries
+20. explain the retry semantics in the module docstring
+21. drop the unused legacy_sync table helper
+22. add dark mode toggle to settings
+23. correct the timezone used in daily rollups
+24. move the shared constants into shared/config.js

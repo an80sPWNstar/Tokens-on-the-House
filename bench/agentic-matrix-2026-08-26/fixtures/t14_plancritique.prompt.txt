@@ -1,0 +1,7 @@
+Critique this plan. Find the flaws that would cause real failures in production:
+data loss, wrong numbers, silent breakage, or races.
+
+Return JSON only:
+[{"step": <step number>, "flaw": "<one sentence>", "consequence": "<one sentence>"}]
+
+Only list flaws you can tie to a specific numbered step. Do not restate the plan.

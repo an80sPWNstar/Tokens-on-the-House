@@ -1,0 +1,13 @@
+Label each numbered commit subject with exactly one Conventional Commits type.
+
+Allowed types, and the rule for each:
+- feat: adds new user-visible capability
+- fix: corrects wrong behavior that already shipped
+- perf: same behavior, measurably faster
+- refactor: same behavior, restructured code, no speed claim
+- docs: documentation or comments only
+- test: test code only
+- style: formatting/whitespace only, no logic
+- chore: dependency pins, version bumps, tooling
+
+Return JSON only: an object mapping the item number (as a string) to its type.

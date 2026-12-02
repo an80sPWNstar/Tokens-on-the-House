@@ -1,0 +1,11 @@
+{
+  "test": "t14_plancritique",
+  "box": "bolt",
+  "wall_s": 185.9,
+  "prompt_tokens": 349,
+  "completion_tokens": 4105,
+  "tps": 26.6,
+  "answer": "[{\"step\":2,\"flaw\":\"Using today's date as the sole primary key while inserting one row per session makes it impossible to store multiple sessions for the same day.\",\"consequence\":\"The script fails or loses data after the first session, resulting in incomplete rollup data.\"},{\"step\":3,\"flaw\":\"Reading session files for still-open sessions that are actively being written to creates a race condition.\",\"consequence\":\"Partial file reads produce wrong numbers (undercounted tokens) or cause the script to crash on malformed data.\"},{\"step\":4,\"flaw\":\"The database write and file deletion are not atomic, so a crash between them leaves session files for the next run.\",\"consequence\":\"The next night's run double counts those sessions, producing wrong numbers.\"},{\"step\":5,\"flaw\":\"The script exits 0 after an SMTP failure, so cron does not alert on delivery failure.\",\"consequence\":\"Silent breakage where the rollup completes but the team never receives the report.\"},{\"step\":6,\"flaw\":\"The cost calculation uses a hardcoded RATE constant that is not updated when pricing changes.\",\"consequence\":\"Wrong numbers because all costs are computed with a stale rate, misreporting expenses.\"},{\"step\":7,\"flaw\":\"No locking is used because the job is assumed to finish in under a minute, but this assumption is unenforced.\",\"consequence\":\"If the job slows down, overlapping cron runs race on the same session files, causing double counting or data loss.\"}]",
+  "finish": "stop",
+  "error": null
+}

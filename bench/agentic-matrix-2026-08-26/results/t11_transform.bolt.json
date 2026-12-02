@@ -1,0 +1,11 @@
+{
+  "test": "t11_transform",
+  "box": "bolt",
+  "wall_s": 6.4,
+  "prompt_tokens": 367,
+  "completion_tokens": 166,
+  "tps": 47.7,
+  "answer": "0,RTX 5070 Ti,16303,581.15,4x16\n1,RTX 5060 Ti,16311,581.15,4x8\n2,RTX 3090,24576,581.15,4x16\n3,Tesla P100,16280,470.223,3x16\n4,P100,16280,470.223,3x16\n5,Tesla P100,16280,470.223,3x16",
+  "finish": "stop",
+  "error": null
+}

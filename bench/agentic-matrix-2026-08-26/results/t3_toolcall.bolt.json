@@ -1,0 +1,11 @@
+{
+  "test": "t3_toolcall",
+  "box": "bolt",
+  "wall_s": 9.8,
+  "prompt_tokens": 397,
+  "completion_tokens": 314,
+  "tps": 48.3,
+  "answer": "{\n  \"1\": {\"tool\": \"read_file\", \"args\": {\"path\": \"src/collectors/amd-smi.js\", \"start_line\": 40, \"end_line\": 80}},\n  \"2\": {\"tool\": \"search_code\", \"args\": {\"pattern\": \"SeDenyNetworkLogonRight\"}},\n  \"3\": {\"tool\": \"restart_service\", \"args\": {\"name\": \"llama\", \"host\": \"box-a.lan\"}},\n  \"4\": {\"tool\": null},\n  \"5\": {\"tool\": \"run_tests\", \"args\": {\"cmd\": \"npm test\"}},\n  \"6\": {\"tool\": \"write_file\", \"args\": {\"path\": \"config/prod.json\", \"content\": \"{\\\"port\\\":8080}\"}},\n  \"7\": {\"tool\": \"query_metrics\", \"args\": {\"metric\": \"gpu_memory_used\", \"since_minutes\": 30}},\n  \"8\": {\"tool\": null},\n  \"9\": {\"tool\": \"search_code\", \"args\": {\"pattern\": \"parsePhoneNumber\", \"glob\": \"*.ts\"}},\n  \"10\": {\"tool\": \"read_file\", \"args\": {\"path\": \"package.json\"}},\n  \"11\": {\"tool\": null},\n  \"12\": {\"tool\": \"query_metrics\", \"args\": {\"metric\": \"p99_latency\", \"since_minutes\": 120}}\n}",
+  "finish": "stop",
+  "error": null
+}

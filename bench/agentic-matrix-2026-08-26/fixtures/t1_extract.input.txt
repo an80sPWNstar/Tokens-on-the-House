@@ -1,0 +1,16 @@
+Aug 25 09:57:32 host-a llama-server[43988]: load_backend: loaded CUDA backend
+Aug 25 09:57:33 host-a llama-server[43988]: llama_model_loader: loaded meta data with 41 key-value pairs
+Aug 25 09:57:41 host-a llama-server[43988]: print_info: file size = 22.14 GiB (6.56 BPW)
+Aug 25 09:58:02 host-a llama-server[43988]: load_tensors: offloaded 65/65 layers to GPU
+Aug 25 09:58:02 host-a llama-server[43988]: srv load_model: initializing, n_slots = 1, n_ctx_slot = 131072
+Aug 25 09:58:04 host-a llama-server[43988]: srv llama_server: listening on http://0.0.0.0:8080
+Aug 25 10:02:11 host-a llama-server[43988]: srv update_slots: slot 0 released
+Aug 25 10:04:55 host-a kernel: nvidia-smi: GPU 2 utilization 94%
+Aug 25 10:06:20 host-a llama-server[43988]: ERROR slot launch_slot_: context shift disabled, prompt too large (139002 > 131072)
+Aug 25 10:07:01 host-a systemd[1]: comfyui.service: Main process exited, code=exited, status=1/FAILURE
+Aug 25 10:07:01 host-a systemd[1]: comfyui.service: Failed with result 'exit-code'.
+Aug 25 10:09:44 host-a llama-server[43988]: srv params_from_: prompt token count 4211, cache reuse 256
+Aug 25 10:11:03 host-a llama-server[43988]: WARN srv send_partial: client disconnected mid-stream, slot 0 aborted
+Aug 25 10:15:19 host-a systemd[1]: Started comfyui.service.
+Aug 25 10:22:38 host-a llama-server[43988]: ERROR srv load_model: failed to allocate KV cache for 262144 tokens
+Aug 25 10:23:00 host-a llama-server[43988]: eval time = 18452.11 ms / 522 tokens (29.61 tokens per second)

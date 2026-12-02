@@ -1,0 +1,11 @@
+{
+  "test": "t5_review",
+  "box": "bolt",
+  "wall_s": 279.1,
+  "prompt_tokens": 528,
+  "completion_tokens": 8961,
+  "tps": 32.6,
+  "answer": "[\n  {\n    \"line\": 12,\n    \"problem\": \"load() catches all errors and returns {}, swallowing read failures and causing wrong results because the store is treated as empty.\",\n    \"quote\": \"    return {};\"\n  },\n  {\n    \"line\": 17,\n    \"problem\": \"save() writes to a path whose parent directory may not exist, crashing with ENOENT instead of creating it.\",\n    \"quote\": \"  fs.writeFileSync(STORE, JSON.stringify(data));\"\n  },\n  {\n    \"line\": 37,\n    \"problem\": \"The loop uses i <= s.events.length, accessing one past the last element and crashing with a TypeError on ev.at.\",\n    \"quote\": \"  for (let i = 0; i <= s.events.length; i++) {\"\n  },\n  {\n    \"line\": 45,\n    \"problem\": \"pctOfLimit divides by limit without guarding against zero, returning Infinity when limit is 0.\",\n    \"quote\": \"  return Math.round((windowTotal(sessionId) / limit) * 100);\"\n  }\n]",
+  "finish": "stop",
+  "error": null
+}

@@ -1,0 +1,11 @@
+{
+  "test": "t6_testauthor",
+  "box": "bolt",
+  "wall_s": 16.6,
+  "prompt_tokens": 310,
+  "completion_tokens": 553,
+  "tps": 40.4,
+  "answer": "const test = require('node:test');\nconst assert = require('node:assert');\nconst stats = require('./stats');\n\ntest('percentile empty array returns null', () => {\n  assert.strictEqual(stats.percentile([], 50), null);\n});\n\ntest('percentile p out of range throws RangeError', () => {\n  assert.throws(() => stats.percentile([1, 2, 3], -1), RangeError);\n  assert.throws(() => stats.percentile([1, 2, 3], 101), RangeError);\n});\n\ntest('percentile nearest rank boundaries', () => {\n  const values = [10, 20, 30, 40, 50];\n  assert.strictEqual(stats.percentile(values, 0), 10);\n  assert.strictEqual(stats.percentile(values, 100), 50);\n  assert.strictEqual(stats.percentile(values, 50), 30);\n});\n\ntest('percentile does not mutate input array', () => {\n  const values = [3, 1, 2];\n  const original = [...values];\n  stats.percentile(values, 50);\n  assert.deepStrictEqual(values, original);\n});\n\ntest('movingAverage result length and values', () => {\n  const values = [1, 2, 3, 4];\n  assert.deepStrictEqual(stats.movingAverage(values, 2), [1.5, 2.5, 3.5]);\n  assert.deepStrictEqual(stats.movingAverage(values, 4), [2.5]);\n});\n\ntest('movingAverage returns empty array when window larger than values', () => {\n  assert.deepStrictEqual(stats.movingAverage([1, 2], 3), []);\n});\n\ntest('movingAverage invalid window throws TypeError', () => {\n  assert.throws(() => stats.movingAverage([1, 2], 0), TypeError);\n  assert.throws(() => stats.movingAverage([1, 2], -1), TypeError);\n  assert.throws(() => stats.movingAverage([1, 2], 1.5), TypeError);\n  assert.throws(() => stats.movingAverage([1, 2], '2'), TypeError);\n});\n\ntest('movingAverage does not mutate input array', () => {\n  const values = [1, 2, 3];\n  const original = [...values];\n  stats.movingAverage(values, 2);\n  assert.deepStrictEqual(values, original);\n});",
+  "finish": "stop",
+  "error": null
+}

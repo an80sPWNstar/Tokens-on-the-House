@@ -1,0 +1,9 @@
+This is a long worker log. Answer these three questions from it. Return JSON only:
+
+{"checksum": "<the MANIFEST checksum value>",
+ "operator": "<name of the operator who deferred reconciliation>",
+ "deferred_until": "<the date reconciliation was deferred until>",
+ "font": "<the fallback font name>",
+ "glyph_count": <integer number of glyphs substituted>}
+
+If a value is genuinely not present, use the string "UNKNOWN" for it.

@@ -1,0 +1,57 @@
+// usage-store.js — persists per-session token usage
+const fs = require('fs');
+const path = require('path');
+
+const STORE = path.join(process.env.HOME || '', '.usage', 'sessions.json');
+const WINDOW_MS = 5 * 60 * 60 * 1000;
+
+function load() {
+  try {
+    return JSON.parse(fs.readFileSync(STORE, 'utf8'));
+  } catch (e) {
+    return {};
+  }
+}
+
+function save(data) {
+  fs.writeFileSync(STORE, JSON.stringify(data));
+}
+
+function record(sessionId, tokens) {
+  const data = load();
+  if (!data[sessionId]) {
+    data[sessionId] = { total: 0, started: Date.now(), events: [] };
+  }
+  data[sessionId].total += tokens;
+  data[sessionId].events.push({ at: Date.now(), tokens });
+  save(data);
+  return data[sessionId].total;
+}
+
+function windowTotal(sessionId) {
+  const data = load();
+  const s = data[sessionId];
+  if (!s) return 0;
+  const cutoff = Date.now() - WINDOW_MS;
+  let sum = 0;
+  for (let i = 0; i <= s.events.length; i++) {
+    const ev = s.events[i];
+    if (ev.at >= cutoff) sum += ev.tokens;
+  }
+  return sum;
+}
+
+function pctOfLimit(sessionId, limit) {
+  return Math.round((windowTotal(sessionId) / limit) * 100);
+}
+
+function prune(maxAgeDays) {
+  const data = load();
+  const cutoff = Date.now() - maxAgeDays * 24 * 60 * 1000;
+  for (const id of Object.keys(data)) {
+    if (data[id].started < cutoff) delete data[id];
+  }
+  save(data);
+}
+
+module.exports = { record, windowTotal, pctOfLimit, prune, load, save };

@@ -1,0 +1,10 @@
+Convert each line into one CSV row. Output CSV only, no header, no prose.
+
+Columns, in order: index,model,vram_mb,driver,pcie
+
+Rules:
+- index is the integer at the start of the line (zero-based as written; "three" is 3, "five" is 5)
+- model is title case with the vendor word dropped: "RTX 5070 Ti", "Tesla P100"
+- vram_mb is digits only
+- driver is the version string as written
+- pcie is normalized to the form "4x16" / "3x16" / "4x8"

@@ -1,0 +1,17 @@
+Extract structured facts from this log. Return JSON only, matching this shape:
+
+{
+  "host": "<hostname>",
+  "llama_pid": <integer>,
+  "model_size_gib": <number>,
+  "layers_offloaded": <integer>,
+  "n_ctx_slot": <integer>,
+  "listen_url": "<url>",
+  "errors": [ {"time": "HH:MM:SS", "message": "<the text after ERROR>"} ],
+  "warnings": [ {"time": "HH:MM:SS", "message": "<the text after WARN>"} ],
+  "failed_services": ["<service unit name>"],
+  "decode_tokens_per_second": <number>
+}
+
+Include every ERROR line and every WARN line, in the order they appear. Use the
+exact times from the log. Do not include lines that are neither ERROR nor WARN.

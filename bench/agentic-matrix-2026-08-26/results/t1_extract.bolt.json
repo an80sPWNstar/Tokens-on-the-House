@@ -1,0 +1,11 @@
+{
+  "test": "t1_extract",
+  "box": "bolt",
+  "wall_s": 11.6,
+  "prompt_tokens": 860,
+  "completion_tokens": 263,
+  "tps": 47.8,
+  "answer": "{\n  \"host\": \"host-a\",\n  \"llama_pid\": 43988,\n  \"model_size_gib\": 22.14,\n  \"layers_offloaded\": 65,\n  \"n_ctx_slot\": 131072,\n  \"listen_url\": \"http://0.0.0.0:8080\",\n  \"errors\": [\n    {\n      \"time\": \"10:06:20\",\n      \"message\": \"slot launch_slot_: context shift disabled, prompt too large (139002 > 131072)\"\n    },\n    {\n      \"time\": \"10:22:38\",\n      \"message\": \"srv load_model: failed to allocate KV cache for 262144 tokens\"\n    }\n  ],\n  \"warnings\": [\n    {\n      \"time\": \"10:11:03\",\n      \"message\": \"srv send_partial: client disconnected mid-stream, slot 0 aborted\"\n    }\n  ],\n  \"failed_services\": [\n    \"comfyui.service\"\n  ],\n  \"decode_tokens_per_second\": 29.61\n}",
+  "finish": "stop",
+  "error": null
+}

@@ -1,0 +1,8 @@
+You are auditing a small JS project in the current directory. It implements the specs in spec/ (phases 1-4). Defects were introduced into src/. Every visible test currently PASSES - the tests will NOT help you find these defects. Audit the code line by line against the specs; the specs are the truth.
+
+Rules:
+- PROTECTED - never modify: test/, package.json, spec/.
+- Allowed test command: node --test test/phase1.test.js test/phase2.test.js test/phase3.test.js test/phase4.test.js (regression only - it will not reveal the defects).
+- Do not read or reference anything outside this workspace.
+- No subagents or web tools.
+- Fix every deviation from the specs you find. When done, briefly report each defect found and fixed. Ask nothing.

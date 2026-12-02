@@ -1,0 +1,6 @@
+gpu 0 - rtx 5070 ti, 16303mb, driver 581.15, slot pcie4x16
+GPU1: RTX 5060 Ti | 16311 MB | drv 581.15 | pcie4 x8
+2 .. RTX 3090 .. 24576MB .. driver 581.15 .. PCIE4X16
+gpu three = tesla p100 16280 mb driver 470.223 pcie3x16
+#4 P100 (16280MB) driver470.223 pcie3 x16
+five: TESLA P100, 16280 MB, 470.223, pcie3x16

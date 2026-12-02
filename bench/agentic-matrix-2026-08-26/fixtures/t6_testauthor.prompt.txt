@@ -1,0 +1,23 @@
+Write a Node.js test file for the module described below, using ONLY the built-in
+test runner: `const test = require('node:test'); const assert = require('node:assert');`
+and `require('./stats')`.
+
+Output the test file contents only — no prose, no markdown fences, no commentary.
+Your tests must pass against a correct implementation and fail against a buggy one,
+so cover the exact boundaries the spec calls out.
+
+## Module: ./stats.js (CommonJS)
+
+`percentile(values, p)`
+  - values: array of numbers, NOT assumed sorted. p: number in [0, 100].
+  - Uses the NEAREST-RANK method: sort ascending, then take the element at
+    index `Math.ceil(p / 100 * values.length) - 1`, clamped to a minimum index of 0.
+  - percentile([], 50) returns null.
+  - Throws a RangeError if p < 0 or p > 100.
+  - Must not mutate the array passed in.
+
+`movingAverage(values, window)`
+  - Returns an array of averages over each consecutive `window` slice.
+  - Result length is values.length - window + 1, or [] if values.length < window.
+  - Throws a TypeError if window is not an integer >= 1.
+  - Must not mutate the array passed in.

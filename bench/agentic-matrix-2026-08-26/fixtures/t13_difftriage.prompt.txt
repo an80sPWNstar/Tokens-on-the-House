@@ -1,0 +1,7 @@
+Rank the three most dangerous hunks in this diff, most dangerous first.
+
+Danger means: can lose money, lose data, or expose an endpoint. Cosmetic and
+documentation changes are not dangerous.
+
+Return JSON only:
+{"ranked": [{"file": "<path>", "why": "<one sentence>"}, ...three items...]}

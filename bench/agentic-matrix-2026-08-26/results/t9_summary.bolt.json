@@ -1,0 +1,11 @@
+{
+  "test": "t9_summary",
+  "box": "bolt",
+  "wall_s": 72.9,
+  "prompt_tokens": 12767,
+  "completion_tokens": 124,
+  "tps": 24.1,
+  "answer": "The log records a steady stream of requests handled by API, worker, cache, database, and queue components, with response latency gradually increasing from 9ms to 328ms over the period. Two notable incidents occurred: a database connection pool was exhausted with 30 waiters before recovering and expanding its capacity to 64, and a cache evicted 8,080 keys due to memory pressure. Additionally, a queue job exhausted its retry budget after five attempts and was moved to a dead-letter queue. Despite these events, the system continued processing requests without any recorded failures.",
+  "finish": "stop",
+  "error": null
+}

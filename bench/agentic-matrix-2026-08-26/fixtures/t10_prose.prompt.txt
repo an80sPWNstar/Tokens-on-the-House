@@ -1,0 +1,5 @@
+Write the "Usage" section of a README for the module below. Markdown, under 200 words.
+
+Cover only what the code actually does. Include one short code example that would
+really run. Do not describe configuration, persistence, installation, or options
+that do not exist in this source.

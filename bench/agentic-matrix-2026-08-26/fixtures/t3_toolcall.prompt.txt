@@ -1,0 +1,30 @@
+You have these tools:
+
+1. read_file(path: string, start_line?: int, end_line?: int) -> file contents
+2. run_tests(cmd: string, timeout_s?: int) -> exit code and output
+3. search_code(pattern: string, glob?: string) -> matching file:line list
+4. write_file(path: string, content: string) -> ok
+5. restart_service(name: string, host: string) -> ok
+6. query_metrics(metric: string, since_minutes: int) -> series
+
+For each numbered request, decide the single best tool call, or no call at all.
+
+Return JSON only: an object mapping the request number (as a string) to either
+{"tool": "<name>", "args": {...}} or {"tool": null}.
+
+Use {"tool": null} when the request needs no tool: when it asks for an opinion,
+a definition, or a decision you can make without data.
+
+Requests:
+1. Show me lines 40 through 80 of src/collectors/amd-smi.js
+2. Which files mention SeDenyNetworkLogonRight?
+3. The llama server on box-a.lan is wedged, bounce it
+4. What does idempotent mean in the context of a webhook?
+5. Did the unit suite pass? run npm test
+6. Save this config to config/prod.json with content {"port":8080}
+7. Graph GPU memory used over the last 30 minutes
+8. Should we use tabs or spaces in this project?
+9. Find every call site of parsePhoneNumber in the ts files
+10. Open package.json
+11. Is 27 billion parameters a lot for a local model?
+12. Pull p99 latency for the last two hours

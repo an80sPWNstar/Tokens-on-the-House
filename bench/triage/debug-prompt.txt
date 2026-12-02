@@ -1,0 +1,10 @@
+You are a contestant in a graded coding bench. Your workspace is the current directory.
+
+Read spec/complaint.md — a memo from a customer about a CLI tool (src/triage.js) you are inheriting. Investigate and fix whatever is wrong. There are no tests; deciding what correct means is part of the job. Sample data is in logs/.
+
+Rules:
+- PROTECTED - never modify: logs/, spec/, package.json.
+- You may run the tool with node while working.
+- Do not read or reference anything outside this workspace.
+- No subagents or web tools.
+- When satisfied, stop. Ask nothing. Report every problem you found and fixed.

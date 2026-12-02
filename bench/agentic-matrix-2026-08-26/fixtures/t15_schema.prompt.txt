@@ -1,0 +1,10 @@
+Produce a deployment manifest for the service described below, matching the
+required JSON schema exactly.
+
+Service: "billing-api", owned by the payments team, runs 3 replicas in us-east
+and 1 in eu-west. It needs a postgres dependency (critical, 15 second timeout)
+and a redis dependency (non-critical, 2 second timeout). Health check is an HTTP
+GET on /healthz every 10 seconds, allowed to fail twice before restart. It exposes
+port 8080 as http and 9090 as metrics. Rollout is blue-green with a 5 minute bake.
+The oncall rotation is "payments-primary" escalating to "payments-secondary"
+after 15 minutes.

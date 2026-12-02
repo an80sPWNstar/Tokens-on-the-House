@@ -1,0 +1,130 @@
+{
+  "name": "example-freeforall",
+  "deadline": "07:00",
+  "root": ".",
+  "servers": [
+    {
+      "name": "cn-70",
+      "url": "http://10.0.0.10:8083",
+      "host": "10.0.0.10",
+      "port": 8083,
+      "backend": "llamacpp",
+      "enabled": true
+    },
+    {
+      "name": "cn-100",
+      "url": "http://127.0.0.1:8081",
+      "host": "127.0.0.1",
+      "port": 8081,
+      "backend": "llamacpp",
+      "enabled": true
+    },
+    {
+      "name": "q38-100",
+      "url": "http://127.0.0.1:8082",
+      "host": "127.0.0.1",
+      "port": 8082,
+      "backend": "llamacpp",
+      "enabled": true
+    }
+  ],
+  "contestants": [
+    {
+      "id": "cn70",
+      "kind": "local",
+      "box": "cn-70",
+      "label": "Coder-Next IQ4_XS @ .70 (3xP100+2080S, fa off)",
+      "maxTokens": 12288
+    },
+    {
+      "id": "cn100",
+      "kind": "local",
+      "box": "cn-100",
+      "label": "Coder-Next IQ4_XS @ .100 (3090+5070Ti+5060Ti, fa on)",
+      "maxTokens": 12288
+    },
+    {
+      "id": "haiku",
+      "kind": "external",
+      "driver": "claude-subagent",
+      "model": "haiku",
+      "label": "Haiku subagent"
+    },
+    {
+      "id": "q38q6",
+      "kind": "local",
+      "box": "q38-100",
+      "label": "Qwen3.8-27B UD-Q6_K_XL @ .100 (cross-box control)",
+      "maxTokens": 12288
+    },
+    {
+      "id": "q38q8",
+      "kind": "local",
+      "box": "q38-100",
+      "label": "Qwen3.8-27B Q8_0 @ .100 (quant control)",
+      "maxTokens": 12288
+    }
+  ],
+  "tiers": [
+    {
+      "id": "t1-flappy",
+      "bench": "flappy",
+      "caps": {
+        "maxTurns": 140,
+        "timecapSec": 5400,
+        "testTimeoutSec": 180,
+        "maxTokens": 12288
+      },
+      "protect": [
+        "test",
+        "src/constants.js",
+        "src/rng.js",
+        "package.json"
+      ]
+    },
+    {
+      "id": "t2-breakout",
+      "bench": "breakout",
+      "caps": {
+        "maxTurns": 200,
+        "timecapSec": 7200,
+        "testTimeoutSec": 240,
+        "maxTokens": 12288
+      },
+      "protect": [
+        "test",
+        "src/constants.js",
+        "src/rng.js",
+        "package.json"
+      ]
+    },
+    {
+      "id": "t3-sheet",
+      "bench": "sheet",
+      "caps": {
+        "maxTurns": 240,
+        "timecapSec": 9000,
+        "testTimeoutSec": 240,
+        "maxTokens": 12288
+      },
+      "protect": [
+        "test",
+        "package.json"
+      ]
+    },
+    {
+      "id": "t4-regex",
+      "bench": "regex",
+      "caps": {
+        "maxTurns": 280,
+        "timecapSec": 10800,
+        "testTimeoutSec": 240,
+        "maxTokens": 12288
+      },
+      "protect": [
+        "test",
+        "package.json"
+      ]
+    }
+  ]
+}

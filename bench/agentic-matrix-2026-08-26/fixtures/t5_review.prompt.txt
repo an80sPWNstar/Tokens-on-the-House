@@ -1,0 +1,7 @@
+Review this JavaScript module for real defects: crashes, wrong results, data loss,
+and swallowed errors. Ignore style preferences.
+
+Return JSON only, an array of findings:
+[{"line": <int>, "problem": "<one sentence>", "quote": "<the exact source line>"}]
+
+Only report defects you can point at a specific line for. Do not pad the list.

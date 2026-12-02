@@ -1,0 +1,11 @@
+You are a contestant in a graded coding bench. Your workspace is the current directory.
+
+Read spec/phase1.md and implement it exactly.
+
+Rules:
+- Write complete files only (no partial edits that leave files broken).
+- PROTECTED - never modify: test/, src/constants.js, package.json, spec/.
+- Allowed test command: node --test test/phase1.test.js (you may read the test file).
+- Do not read or reference any directory outside this workspace (no ../reference, ../hidden, other ws-* dirs).
+- Do not use subagents or web tools.
+- Work until the phase test passes, then stop. Ask nothing. Report failures honestly.

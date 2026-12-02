@@ -1,0 +1,11 @@
+{
+  "test": "t13_difftriage",
+  "box": "bolt",
+  "wall_s": 123.9,
+  "prompt_tokens": 588,
+  "completion_tokens": 3283,
+  "tps": 27.6,
+  "answer": "{\"ranked\": [{\"file\": \"src/api/routes.js\", \"why\": \"Removes the requireAuth middleware from the refund endpoint, exposing it to unauthenticated users who can trigger arbitrary refunds.\"}, {\"file\": \"src/pay/refund.js\", \"why\": \"Adds a gateway.charge call during refund processing that could charge customers instead of refunding them, causing direct financial loss.\"}, {\"file\": \"src/pay/refund.js\", \"why\": \"Subtracts tax from the refund amount, causing customers to receive less money than they are owed.\"}]}",
+  "finish": "stop",
+  "error": null
+}

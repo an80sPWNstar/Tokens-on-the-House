@@ -1,0 +1,19 @@
+# Plan: nightly usage rollup
+
+Goal: every night, roll per-session token usage into a daily summary table and
+email the team a report.
+
+1. At 00:00 local time, a cron job runs `rollup.js`.
+2. `rollup.js` reads every session file under ~/.usage/sessions/ and sums the
+   `tokens` field per session, then writes one row per session into `daily_rollup`
+   with today's date as the primary key.
+3. Sessions that started yesterday but are still open are included, using their
+   current running total.
+4. After writing, the script deletes the session files it just processed so the
+   next night's run does not double count.
+5. The email is rendered from `daily_rollup` and sent via the SMTP relay. If the
+   send fails, the script logs a warning and exits 0 so cron does not alert.
+6. Costs are computed as tokens * RATE, where RATE is a constant in rollup.js
+   matching the current published price.
+7. The job is expected to take under a minute, so no locking is needed - two
+   runs will never overlap.

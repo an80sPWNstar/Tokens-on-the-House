@@ -1,0 +1,11 @@
+{
+  "test": "t2_classify",
+  "box": "bolt",
+  "wall_s": 7.5,
+  "prompt_tokens": 441,
+  "completion_tokens": 194,
+  "tps": 47.8,
+  "answer": "{\n  \"1\": \"feat\",\n  \"2\": \"fix\",\n  \"3\": \"chore\",\n  \"4\": \"refactor\",\n  \"5\": \"docs\",\n  \"6\": \"fix\",\n  \"7\": \"test\",\n  \"8\": \"style\",\n  \"9\": \"perf\",\n  \"10\": \"feat\",\n  \"11\": \"fix\",\n  \"12\": \"docs\",\n  \"13\": \"refactor\",\n  \"14\": \"feat\",\n  \"15\": \"chore\",\n  \"16\": \"fix\",\n  \"17\": \"style\",\n  \"18\": \"test\",\n  \"19\": \"perf\",\n  \"20\": \"docs\",\n  \"21\": \"refactor\",\n  \"22\": \"feat\",\n  \"23\": \"fix\",\n  \"24\": \"refactor\"\n}",
+  "finish": "stop",
+  "error": null
+}

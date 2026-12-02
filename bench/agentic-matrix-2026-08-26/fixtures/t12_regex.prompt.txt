@@ -1,0 +1,15 @@
+Write one JavaScript regular expression for each numbered spec.
+
+Return JSON only: an object mapping the spec number (as a string) to the regex
+source WITHOUT delimiters and WITHOUT flags. Example for "matches one or more
+digits": {"0": "\d+"}
+
+Specs:
+1. A full match for a semantic version with optional pre-release: 1.2.3 or 1.2.3-rc.1 (anchored, whole string)
+2. A US phone in exactly the form (555) 123-4567 (anchored)
+3. An ISO-8601 date at the start of a line, capturing year, month, day as groups 1,2,3
+4. A conventional-commit subject: type(optional scope): description, where type is one of feat|fix|docs|chore (anchored, description non-empty)
+5. An IPv4 dotted quad where each octet is 0-255 (anchored, no leading zeros allowed except the digit 0 itself)
+6. A double-quoted string that may contain backslash-escaped quotes (anchored, whole string)
+7. A line that is entirely whitespace or empty (anchored)
+8. A hex color, 3 or 6 digits, with leading # (anchored, case-insensitive matching must work WITHOUT the i flag)

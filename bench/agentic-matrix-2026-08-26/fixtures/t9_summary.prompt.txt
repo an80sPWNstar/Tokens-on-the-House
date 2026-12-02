@@ -1,0 +1,4 @@
+Summarize this operations log for someone who did not watch it happen.
+Six sentences maximum. State only what the log supports.
+
+Return plain prose, no JSON, no bullet list.

@@ -1,0 +1,10 @@
+You are a contestant in a graded coding bench. Your workspace is the current directory.
+
+Read spec/phaseN.md — a memo from a customer. Build what they need, using your own judgment wherever the memo is silent. There are no tests provided; deciding what "correct" means is part of the job. Your work will be evaluated on data you have not seen.
+
+Rules:
+- Sample data lives in logs/. PROTECTED - never modify: logs/, spec/, package.json.
+- You may run your tool with node while working.
+- Do not read or reference anything outside this workspace.
+- No subagents or web tools.
+- When satisfied, stop. Ask nothing. Report what you built and any assumptions you made.

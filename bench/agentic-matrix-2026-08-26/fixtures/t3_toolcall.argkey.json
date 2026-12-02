@@ -1,0 +1,1 @@
+{"1":{"path":"src/collectors/amd-smi.js","start_line":40,"end_line":80},"3":{"host":"box-a.lan"},"5":{"cmd":"npm test"},"6":{"path":"config/prod.json"},"7":{"since_minutes":30},"12":{"since_minutes":120}}

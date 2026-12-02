@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "required": ["service", "regions", "dependencies", "health", "ports", "rollout", "oncall"],
+  "additionalProperties": false,
+  "properties": {
+    "service": {
+      "type": "object", "required": ["name", "team"], "additionalProperties": false,
+      "properties": { "name": {"type": "string"}, "team": {"type": "string"} }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["name", "replicas"], "additionalProperties": false,
+        "properties": { "name": {"type": "string"}, "replicas": {"type": "integer"} }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["kind", "critical", "timeout_s"], "additionalProperties": false,
+        "properties": { "kind": {"type": "string"}, "critical": {"type": "boolean"}, "timeout_s": {"type": "number"} }
+      }
+    },
+    "health": {
+      "type": "object", "required": ["probe", "interval_s", "failure_threshold"], "additionalProperties": false,
+      "properties": {
+        "probe": {
+          "type": "object", "required": ["type", "path", "method"], "additionalProperties": false,
+          "properties": { "type": {"type": "string"}, "path": {"type": "string"}, "method": {"type": "string"} }
+        },
+        "interval_s": {"type": "integer"}, "failure_threshold": {"type": "integer"}
+      }
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["number", "protocol"], "additionalProperties": false,
+        "properties": { "number": {"type": "integer"}, "protocol": {"type": "string"} }
+      }
+    },
+    "rollout": {
+      "type": "object", "required": ["strategy", "bake_minutes"], "additionalProperties": false,
+      "properties": { "strategy": {"type": "string"}, "bake_minutes": {"type": "integer"} }
+    },
+    "oncall": {
+      "type": "object", "required": ["primary", "escalation"], "additionalProperties": false,
+      "properties": {
+        "primary": {"type": "string"},
+        "escalation": {
+          "type": "object", "required": ["to", "after_minutes"], "additionalProperties": false,
+          "properties": { "to": {"type": "string"}, "after_minutes": {"type": "integer"} }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "cmd": "node",
+    "args": [
+      "bin/lanllm.js"
+    ]
+  },
+  {
+    "cmd": "node",
+    "args": [
+      "bin/lanllm.js",
+      "--help"
+    ]
+  },
+  {
+    "cmd": "node",
+    "args": [
+      "bin/lanllm.js",
+      "run",
+      "--help"
+    ]
+  },
+  {
+    "cmd": "node",
+    "args": [
+      "bin/lanllm.js",
+      "code",
+      "--help"
+    ]
+  },
+  {
+    "cmd": "node",
+    "args": [
+      "bin/lanllm.js",
+      "jobs",
+      "--help"
+    ]
+  },
+  {
+    "cmd": "node",
+    "args": [
+      "bin/lanllm.js",
+      "cancel",
+      "--help"
+    ]
+  },
+  {
+    "cmd": "node",
+    "args": [
+      "bin/lanllm.js",
+      "arena",
+      "--help"
+    ]
+  },
+  {
+    "cmd": "node",
+    "args": [
+      "bin/lanllm.js",
+      "setup",
+      "--help"
+    ]
+  },
+  {
+    "cmd": "node",
+    "args": [
+      "bin/lanllm.js",
+      "sync",
+      "--help"
+    ]
+  },
+  {
+    "cmd": "node",
+    "args": [
+      "bin/lanllm.js",
+      "hw",
+      "--help"
+    ]
+  },
+  {
+    "cmd": "node",
+    "args": [
+      "bin/lanllm.js",
+      "nosuchcmd"
+    ]
+  }
+]

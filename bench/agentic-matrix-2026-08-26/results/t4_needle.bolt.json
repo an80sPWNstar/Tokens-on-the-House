@@ -1,0 +1,11 @@
+{
+  "test": "t4_needle",
+  "box": "bolt",
+  "wall_s": 265.5,
+  "prompt_tokens": 46691,
+  "completion_tokens": 73,
+  "tps": 35.9,
+  "answer": "{\n  \"checksum\": \"7f3c9a21e4\",\n  \"operator\": \"kestrel\",\n  \"deferred_until\": \"2026-09-02\",\n  \"font\": \"PACIFIC-SANS-7\",\n  \"glyph_count\": 412\n}",
+  "finish": "stop",
+  "error": null
+}

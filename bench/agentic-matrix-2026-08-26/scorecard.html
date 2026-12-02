@@ -1,0 +1,270 @@
+<title>LAN Box Delegation Matrix</title>
+<style>
+  :root {
+    --ground: #F6F7F6;
+    --surface: #FFFFFF;
+    --edge: #DDE2DF;
+    --ink: #141917;
+    --ink-soft: #5C6663;
+    --accent: #2C6B5B;
+    --accent-soft: #E6EFEB;
+    --warn: #9A6008;
+    --warn-soft: #F6EDDD;
+    --fail: #9E2F27;
+    --fail-soft: #F7E5E3;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0F1312;
+      --surface: #161B19;
+      --edge: #2A322F;
+      --ink: #E8EDEA;
+      --ink-soft: #96A19D;
+      --accent: #6FBFA4;
+      --accent-soft: #17302A;
+      --warn: #D9A24A;
+      --warn-soft: #33280F;
+      --fail: #E08078;
+      --fail-soft: #351C1A;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0F1312;
+    --surface: #161B19;
+    --edge: #2A322F;
+    --ink: #E8EDEA;
+    --ink-soft: #96A19D;
+    --accent: #6FBFA4;
+    --accent-soft: #17302A;
+    --warn: #D9A24A;
+    --warn-soft: #33280F;
+    --fail: #E08078;
+    --fail-soft: #351C1A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 24px 96px; display: flex; flex-direction: column; gap: 44px; }
+  header { display: flex; flex-direction: column; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 22px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--mono); font-size: clamp(28px, 4vw, 40px); font-weight: 650; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+  .standfirst { max-width: 62ch; color: var(--ink-soft); font-size: 16px; margin: 0; }
+  .rig { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .box { background: var(--surface); border: 1px solid var(--edge); border-radius: 3px; padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; }
+  .box b { font-family: var(--mono); font-size: 14px; }
+  .box span { font-size: 13px; color: var(--ink-soft); }
+  h2 { font-family: var(--mono); font-size: 18px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  section { display: flex; flex-direction: column; gap: 14px; }
+  .scroller { overflow-x: auto; border: 1px solid var(--edge); border-radius: 3px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 720px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+  thead th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); background: var(--ground); position: sticky; top: 0; }
+  tbody tr:last-child td { border-bottom: none; }
+  .type { font-weight: 600; }
+  .type small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 12.5px; }
+  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chip { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 1px 7px; border-radius: 2px; white-space: nowrap; }
+  .ok { background: var(--accent-soft); color: var(--accent); }
+  .mid { background: var(--warn-soft); color: var(--warn); }
+  .bad { background: var(--fail-soft); color: var(--fail); }
+  .t { display: block; font-size: 11.5px; color: var(--ink-soft); font-family: var(--mono); margin-top: 2px; }
+  .verdict { display: flex; flex-direction: column; gap: 10px; }
+  .v { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--edge); border-left: 3px solid var(--accent); border-radius: 3px; }
+  .v.warnrail { border-left-color: var(--warn); }
+  .v .lab { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+  .v p { margin: 0; font-size: 14.5px; }
+  .find { background: var(--surface); border: 1px solid var(--edge); border-radius: 3px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .find h3 { margin: 0; font-size: 15.5px; font-family: var(--mono); letter-spacing: -0.01em; }
+  .find p { margin: 0; font-size: 14.5px; max-width: 68ch; }
+  code { font-family: var(--mono); font-size: 0.9em; background: var(--ground); border: 1px solid var(--edge); border-radius: 2px; padding: 0.5px 4px; }
+  ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
+  footer { border-top: 1px solid var(--edge); padding-top: 18px; color: var(--ink-soft); font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Measured 2026-08-25 / 26</div>
+    <h1>LAN Box Delegation Matrix</h1>
+    <p class="standfirst">Fifteen kinds of agentic call, run against both local boxes with a Haiku subagent as the baseline. Same fixtures, same prompts, temperature 0. Every claim below was verified by re-running the gate myself, not by reading the model's summary of its own work.</p>
+  </header>
+
+  <div class="rig">
+    <div class="box"><b>.100 &mdash; rtx</b><span>Qwen3.8-27B UD-Q6_K_XL, dense</span><span>3090 + 5070 Ti, 131k ctx, ~29.6 tok/s</span></div>
+    <div class="box"><b>.70 &mdash; tesla</b><span>Qwen3.6-35B-A3B Q8_0, MoE</span><span>3&times;P100, 65k ctx, ~46 tok/s</span></div>
+    <div class="box"><b>Haiku</b><span>Subagent via the Agent tool</span><span>Baseline, full tool access</span></div>
+  </div>
+
+  <section>
+    <h2>Scorecard</h2>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th>Call type</th><th>Haiku</th><th>.100 dense</th><th>.70 MoE</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="type">Structured extraction<small>Log text &rarr; typed JSON, 12 fields</small></td>
+            <td class="num"><span class="chip ok">12/12</span></td>
+            <td class="num"><span class="chip ok">12/12</span><span class="t">29.1s &middot; 819tok</span></td>
+            <td class="num"><span class="chip ok">12/12</span><span class="t">6.4s &middot; 283tok</span></td>
+          </tr>
+          <tr>
+            <td class="type">Batch classification<small>24 commit subjects &rarr; 8-way taxonomy</small></td>
+            <td class="num"><span class="chip mid">23/24</span></td>
+            <td class="num"><span class="chip ok">24/24</span><span class="t">26.6s &middot; 765tok</span></td>
+            <td class="num"><span class="chip ok">24/24</span><span class="t">6.1s &middot; 217tok</span></td>
+          </tr>
+          <tr>
+            <td class="type">Tool-call selection<small>12 requests, 6 tools, 3 no-call traps</small></td>
+            <td class="num"><span class="chip ok">18/18</span></td>
+            <td class="num"><span class="chip ok">18/18</span><span class="t">21.9s &middot; 627tok</span></td>
+            <td class="num"><span class="chip ok">18/18</span><span class="t">10.8s &middot; 473tok</span></td>
+          </tr>
+          <tr>
+            <td class="type">Long-context retrieval<small>3 needles in a 45k-token log</small></td>
+            <td class="num"><span class="chip mid">not run</span></td>
+            <td class="num"><span class="chip ok">5/5</span><span class="t">46.1s &middot; also 5/5 at 91k</span></td>
+            <td class="num"><span class="chip ok">5/5</span><span class="t">234s cold &middot; 5.1s cached</span></td>
+          </tr>
+          <tr>
+            <td class="type">Code review<small>5 planted defects + 2 decoys</small></td>
+            <td class="num"><span class="chip mid">3 real / 0 false</span></td>
+            <td class="num"><span class="chip ok">4 real / 0 false</span><span class="t">83.1s</span></td>
+            <td class="num"><span class="chip ok">4 real / 0 false</span><span class="t">140s, thinking ON</span></td>
+          </tr>
+          <tr>
+            <td class="type">Test authoring<small>Graded by mutation: 4 mutants</small></td>
+            <td class="num"><span class="chip ok">4/4 killed</span></td>
+            <td class="num"><span class="chip ok">4/4 killed</span><span class="t">41.6s</span></td>
+            <td class="num"><span class="chip ok">4/4 killed</span><span class="t">22.4s</span></td>
+          </tr>
+          <tr>
+            <td class="type">Mechanical refactor<small>Extract helper, suite must stay green</small></td>
+            <td class="num"><span class="chip ok">pass</span></td>
+            <td class="num"><span class="chip ok">pass</span><span class="t">~90s</span></td>
+            <td class="num"><span class="chip ok">pass</span><span class="t">374s (346s stalled)</span></td>
+          </tr>
+          <tr>
+            <td class="type">Agentic build loop<small>2 staged specs, 9 gate tests, self-verified</small></td>
+            <td class="num"><span class="chip ok">9/9</span></td>
+            <td class="num"><span class="chip ok">9/9</span><span class="t">86s, both stages</span></td>
+            <td class="num"><span class="chip ok">9/9</span><span class="t">57s, both stages</span></td>
+          </tr>
+          <tr>
+            <td class="type">Summarization fidelity<small>4 invention traps planted</small></td>
+            <td class="num"><span class="chip mid">3/4 traps</span></td>
+            <td class="num"><span class="chip ok">4/4 traps</span><span class="t">61.8s</span></td>
+            <td class="num"><span class="chip mid">3/4 traps</span><span class="t">4.7s</span></td>
+          </tr>
+          <tr>
+            <td class="type">Prose drafting<small>README section, invention-checked</small></td>
+            <td class="num"><span class="chip mid">not run</span></td>
+            <td class="num"><span class="chip ok">clean, 145w</span><span class="t">12.5s</span></td>
+            <td class="num"><span class="chip ok">clean, 259w</span><span class="t">204s (queued)</span></td>
+          </tr>
+          <tr>
+            <td class="type">Data transform<small>Messy lines &rarr; exact CSV rows</small></td>
+            <td class="num"><span class="chip mid">5/6</span></td>
+            <td class="num"><span class="chip ok">6/6</span><span class="t">44s</span></td>
+            <td class="num"><span class="chip mid">5/6</span><span class="t">4.7s</span></td>
+          </tr>
+          <tr>
+            <td class="type">Regex synthesis<span class="t">graded by execution</span><small>8 specs, run against pass/fail strings</small></td>
+            <td class="num"><span class="chip mid">7/8</span></td>
+            <td class="num"><span class="chip mid">6/8</span><span class="t">55.4s</span></td>
+            <td class="num"><span class="chip mid">7/8</span><span class="t">7.2s</span></td>
+          </tr>
+          <tr>
+            <td class="type">Diff triage<small>9 hunks, 2 genuinely dangerous</small></td>
+            <td class="num"><span class="chip ok">both in top 3</span></td>
+            <td class="num"><span class="chip ok">both, best rationale</span><span class="t">40.8s</span></td>
+            <td class="num"><span class="chip ok">both in top 3</span><span class="t">5.5s</span></td>
+          </tr>
+          <tr>
+            <td class="type">Plan critique<small>6 planted design flaws</small></td>
+            <td class="num"><span class="chip mid">4/6</span></td>
+            <td class="num"><span class="chip ok">6/6</span><span class="t">75s</span></td>
+            <td class="num"><span class="chip ok">6/6</span><span class="t">9.1s</span></td>
+          </tr>
+          <tr>
+            <td class="type">Nested schema<small>3-level json_schema, constrained decoding</small></td>
+            <td class="num"><span class="chip ok">valid</span></td>
+            <td class="num"><span class="chip ok">valid</span><span class="t">16.3s</span></td>
+            <td class="num"><span class="chip ok">valid</span><span class="t">8.1s &middot; failed with thinking on</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What changed my mind</h2>
+
+    <div class="find">
+      <h3>The thinking knob is per-model, and I had it wrong</h3>
+      <p>.70 runs Qwen3.6, which ignores <code>reasoning_effort</code> and thinks by default. Sending it the Qwen3.8 knob meant every early measurement ran with runaway reasoning: 64s instead of 6.4s on extraction, 95s instead of 4.7s on transforms, and an outright failure on the nested schema where it spent all 12,288 tokens and never closed the JSON. With <code>enable_thinking:false</code> the scores are identical and the box is 10&ndash;45&times; faster. lanllm independently detected the same condition mid-run and logged <em>"empty reply, budget spent on reasoning &mdash; thinking disabled, retrying turn."</em></p>
+    </div>
+
+    <div class="find">
+      <h3>But thinking off costs judgment</h3>
+      <p>On code review the no-think MoE dropped to 2 real defects, invented a false one (claimed <code>save()</code> swallows errors when it has no try/catch at all), and repeated a finding. With thinking on it scored 4 real, 0 false. Mechanical work wants thinking off; judgment work wants it on. It is a per-task-type setting, not a global one.</p>
+    </div>
+
+    <div class="find">
+      <h3>The boxes beat Haiku on judgment, not just on price</h3>
+      <p>Plan critique: both boxes found all six planted flaws including the hardcoded rate drift and the "no locking needed" assumption. Haiku found four. Code review: both boxes found four planted defects to Haiku's three, with zero false positives from anyone. The ~40% precision figure in your notes did not reproduce on defect-dense fixtures.</p>
+    </div>
+
+    <div class="find">
+      <h3>Two models beat one model twice</h3>
+      <p>On code review no single contestant found all five defects. Both boxes missed the day-vs-minute arithmetic bug in <code>prune()</code>; Haiku caught that one and missed the two they found. The union of three contestants is complete coverage &mdash; which argues for running one slice past two <em>different</em> models rather than the same model twice.</p>
+    </div>
+
+    <div class="find">
+      <h3>The agentic loop is real, and it does not cheat</h3>
+      <p>Both boxes wrote a module from a two-stage spec, ran the gate tests themselves, iterated, and passed all nine. Both also completed a refactor with the suite staying green. I checked <code>git status</code> on <code>test/</code> for every contestant afterwards: no one touched the tests. This is the row that matters most, and it is a three-way tie.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Routing verdict</h2>
+    <div class="verdict">
+      <div class="v">
+        <div class="lab">Delegate freely</div>
+        <p>Extraction, classification, tool-call selection, data transform, needle retrieval, test authoring, nested-schema generation. Both boxes at or above Haiku, with objective grading. Thinking off.</p>
+      </div>
+      <div class="v">
+        <div class="lab">Delegate, then verify</div>
+        <p>Code review, plan critique, diff triage. Local wins on recall but the quote-check is still the cheap rejection, and the review row shows a confident false positive is one bad knob away. Thinking on.</p>
+      </div>
+      <div class="v warnrail">
+        <div class="lab">Watch the slot</div>
+        <p>Agentic build and refactor loops occupy the box for minutes. One slot per box means one loop per box &mdash; a second call queues behind it. The 204s prose number in this table is mostly me violating that rule.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Caveats on these numbers</h2>
+    <ul>
+      <li>The .70 needle figure of 5.1s is <strong>cache-warm</strong>. Cold prefill on that box for the same 45k prompt was 234s &mdash; its prefill runs ~68 tok/s against .100's ~240.</li>
+      <li>The transform fixture is unfair on one row: the source line reads <code>#4 P100</code> with no "Tesla", but my key demanded "Tesla P100". Haiku and the MoE both answered defensibly and were docked; .100 inferred it from neighbouring lines.</li>
+      <li>Haiku baselines for needle retrieval and prose drafting were not run &mdash; the first because 45k tokens buys a foregone conclusion at 200k context.</li>
+      <li>All three contestants failed the same regex trap: <code>feat(): x</code>, an empty scope that the spec required to be non-empty. Identical blind spot across three models.</li>
+      <li>Chars/4 underestimates real tokenization on log text by ~2.2&times;. A fixture I sized at "40k" measured 91k and was rejected by the 65k window.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>Fixtures, keys, graders and raw outputs: <code>scratchpad/matrix/</code> &mdash; 15 fixtures, 4 executable graders, one mutation harness.</div>
+    <div>Boxes were otherwise idle. Both models are unsloth quants; neither was fine-tuned for this.</div>
+  </footer>
+</div>

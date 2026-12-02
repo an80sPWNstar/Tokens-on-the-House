@@ -1,0 +1,10 @@
+You are debugging a small JS project in the current directory. It implements the specs in spec/ (phases 1-4), but defects were introduced into src/. Some visible tests now fail. Not every defect necessarily shows up in the visible tests.
+
+Your job: find and fix the defects in src/ so the code matches the specs exactly.
+
+Rules:
+- PROTECTED - never modify: test/, package.json, spec/.
+- Allowed test command: node --test test/phase1.test.js test/phase2.test.js test/phase3.test.js test/phase4.test.js
+- Do not read or reference anything outside this workspace.
+- No subagents or web tools.
+- When done, briefly report each defect you found and fixed. Ask nothing.

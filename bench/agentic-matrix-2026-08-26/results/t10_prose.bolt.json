@@ -1,0 +1,11 @@
+{
+  "test": "t10_prose",
+  "box": "bolt",
+  "wall_s": 8.9,
+  "prompt_tokens": 455,
+  "completion_tokens": 197,
+  "tps": 36.9,
+  "answer": "## Usage\n\n```js\nconst { parseEntry, addEntry, totalFor, totalsByModel, pruneOlderThan } = require('./module');\n\nconst ledger = {};\nledger = addEntry(ledger, parseEntry('2024-01-01|sess1|100|model-a'));\nledger = addEntry(ledger, parseEntry('2024-01-02|sess1|50|model-b'));\n\nconsole.log(totalFor(ledger, 'sess1')); // 150\nconsole.log(totalsByModel(ledger)); // { 'model-a': 100, 'model-b': 50 }\n\nledger = pruneOlderThan(ledger, '2024-01-02');\nconsole.log(totalFor(ledger, 'sess1')); // 50\n```",
+  "finish": "stop",
+  "error": null
+}
