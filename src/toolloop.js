@@ -101,6 +101,22 @@ function isProtected(rel, protect) {
 }
 
 /**
+ * The task's own file list (--allow-write). Same matching as protect: a file
+ * exactly or a directory as a prefix. Empty or missing allows everything, so
+ * callers that never pass it keep the old behaviour. Refusing out-of-list
+ * writes up front means nobody has to undo them afterwards with git, which
+ * would also throw away a user's uncommitted edits in that file.
+ */
+function isAllowed(rel, allowWrite) {
+  if (!allowWrite || allowWrite.length === 0) return true;
+  const r = rel.toLowerCase();
+  return allowWrite.some((p) => {
+    const q = p.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+    return r === q || r.startsWith(q + '/');
+  });
+}
+
+/**
  * Cap test output at TEST_OUTPUT_CAP chars. Short output passes through.
  * Long output keeps the tail (node's reporter puts the summary and the last
  * failure's diff there) but first lists every failing test's name line, so
@@ -192,7 +208,7 @@ function toolDefs() {
  * belongs in the spec — spec quality measured as load-bearing, so lanllm adds
  * only what the loop itself guarantees.
  */
-function commonBrief({ testCmd, protect, stages }) {
+function commonBrief({ testCmd, protect, stages, allowWrite }) {
   const protectedList = ['.git/', ...protect].join(', ');
   return (
     'You are a coding subagent working in a workspace through tools.\n' +
@@ -201,6 +217,7 @@ function commonBrief({ testCmd, protect, stages }) {
     '- Read the existing files before you start.\n' +
     '- write_file replaces the whole file, so always send complete file contents.\n' +
     `- Protected, do not modify: ${protectedList}\n` +
+    (allowWrite && allowWrite.length ? `- You may write only: ${allowWrite.join(', ')}\n` : '') +
     `- run_tests runs: ${testCmd}\n` +
     '- Use run_tests to check your work. When the tests for your current stage pass,\n' +
     '  call stage_done - the orchestrator will then ' +
@@ -251,6 +268,9 @@ function dispatchTool(ctx, name, args) {
     }
     if (isProtected(c.rel, ctx.protect)) {
       return { content: JSON.stringify({ error: 'protected file, do not modify: ' + c.rel }), invalid: true };
+    }
+    if (!isAllowed(c.rel, ctx.allowWrite)) {
+      return { content: JSON.stringify({ error: "outside this task's file list: " + c.rel + '; you may write only: ' + ctx.allowWrite.join(', ') }), invalid: true };
     }
     if (typeof args.content !== 'string') {
       return { content: JSON.stringify({ error: 'content must be a string' }), invalid: true };
@@ -317,6 +337,7 @@ async function runCodeLoopOnce(config, opts, held) {
     workspace,
     testCmds,
     protect = [],
+    allowWrite = [],
     boxName = null,
     maxTokens = 12288,
     timecapMs = 900 * 1000,
@@ -447,7 +468,7 @@ async function runCodeLoopOnce(config, opts, held) {
 
   const dispatch = (name, args) =>
     dispatchTool(
-      { ws, protect, state, testCmd: stageCmd(state.stageIdx), testTimeoutMs, onEvent, elapsed },
+      { ws, protect, allowWrite, state, testCmd: stageCmd(state.stageIdx), testTimeoutMs, onEvent, elapsed },
       name,
       args
     );
@@ -459,7 +480,7 @@ async function runCodeLoopOnce(config, opts, held) {
     {
       role: 'user',
       content:
-        commonBrief({ testCmd: testCmds.join('  |  '), protect, stages: specs.length }) +
+        commonBrief({ testCmd: testCmds.join('  |  '), protect, stages: specs.length, allowWrite }) +
         '\n' + specs[0],
     },
   ];
@@ -747,4 +768,4 @@ function snapshot(state) {
   };
 }
 
-module.exports = { runCodeLoop, containPath, isProtected, runTestCmd, capTestOutput, TEST_OUTPUT_CAP, dispatchTool, runStageChecks, MAX_IDLE_TEST_RUNS, END_IDLE_TEST_RUNS };
+module.exports = { runCodeLoop, containPath, isProtected, isAllowed, commonBrief, runTestCmd, capTestOutput, TEST_OUTPUT_CAP, dispatchTool, runStageChecks, MAX_IDLE_TEST_RUNS, END_IDLE_TEST_RUNS };

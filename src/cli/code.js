@@ -25,6 +25,8 @@ async function cmdCode(config, args) {
         '                 Must exit non-zero on failure — the exit code is the verdict.\n' +
         '  --protect=P    repeatable: workspace-relative file or dir the model may not write\n' +
         '                 (.git/ is always protected; protect your test files)\n' +
+        '  --allow-write=P repeatable: the only files or dirs the model may write; any\n' +
+        '                 other write is refused (default: anything not protected)\n' +
         '  --box=NAME --max-tokens=N(12288) --timecap=SECS(900) --max-turns=N(60)\n' +
         '  --test-timeout=SECS(120) --effort=low|medium|xhigh --think=off|on --label=TEXT\n\n' +
         '  The spec is load-bearing: name files, signatures and edge cases precisely.\n' +
@@ -63,6 +65,7 @@ async function cmdCode(config, args) {
       workspace,
       testCmds,
       protect: multiFlag(args, 'protect'),
+      allowWrite: multiFlag(args, 'allow-write'),
       boxName: typeof flag(args, 'box') === 'string' ? flag(args, 'box') : null,
       maxTokens: maxTokens ? Number(maxTokens) : 12288,
       timecapMs: (timecap ? Number(timecap) : 900) * 1000,

@@ -9,18 +9,19 @@ effort: low
 ## Your job
 1. Look up every name, signature, import and return contract the task mentions, with rg and Read, and write them into the spec as facts. Never write a spec line that tells the loop to go check a name itself; on 2026-09-22 such a line made the loop read three files and run the tests sixteen times without writing anything.
 2. Write the spec file into the scratch directory with Write. The spec names each file to change, the exact signatures, the edge cases, and says "change nothing outside these files". This is the only file the agent writes.
-3. Run the code loop command in the next section in the foreground with a timeout of at least 900000 ms.
-4. Diff-gate: run git diff --stat in the workspace and compare the touched files to the spec's file list. For every file outside the list, restore it with git checkout -- PATH and record it. On 2026-09-25 three of three rtx loops that rewrote an 870-line file changed code outside the spec.
-5. Re-run the test command yourself after the gate and record the result; the loop's own stage_done is a claim.
-6. Read the loop's endedBy value from its output: stage_done, timecap, test_loop, llm_error, context_full. On timecap or test_loop, reshape the spec once (more facts, fewer files, or split into ordered stages with repeated --spec-file) and retry once. Then stop and report both attempts.
+3. Record the starting state: run git status --porcelain in the workspace and save the output to the scratch directory. If any file in the spec's file list already shows as modified or untracked, stop before the loop and report it: those are the user's uncommitted edits, and the loop rewrites whole files. The caller decides whether to commit, stash or go ahead.
+4. Run the code loop command in the next section in the foreground with a timeout of at least 900000 ms. Pass every file in the spec's file list as --allow-write, so the loop itself refuses any other write. On 2026-09-25 three of three rtx loops that rewrote an 870-line file changed code outside the spec; the allowlist stops that at the tool layer.
+5. Diff-gate: run git status --porcelain again and compare with the saved starting state. Any file that changed and is not in the spec's file list (test-command side effects, for example) is listed in the report. Never restore, check out, stash or reset anything: a file that was already modified at the start holds the user's work, and only the user decides what happens to it.
+6. Re-run the test command yourself after the gate and record the result; the loop's own stage_done is a claim.
+7. Read the loop's endedBy value from its output: stage_done, timecap, test_loop, llm_error, context_full. On timecap or test_loop, reshape the spec once (more facts, fewer files, or split into ordered stages with repeated --spec-file) and retry once. Then stop and report both attempts.
 
 ## Inputs
 Task text, the target files, the test command, the workspace path, which box the caller's held probe says is UP, and a scratch directory.
 
 ## The command
-node <repo>/bin/lanllm.js code --spec-file=SPEC --workspace=DIR --test-cmd="CMD" --protect=TESTPATH --protect=.venv --box=BOX --label=TEXT
+node <repo>/bin/lanllm.js code --spec-file=SPEC --workspace=DIR --test-cmd="CMD" --allow-write=SPECFILE --protect=TESTPATH --protect=.venv --box=BOX --label=TEXT
 
-Repeat --protect for every test file or directory. Protect every test file; a model must never be able to edit the tests that judge it. Defaults: --timecap 900, --max-turns 60, --max-tokens 12288, thinking at the model default (the loop has only been measured with thinking on).
+Repeat --allow-write for every file in the spec's file list. Repeat --protect for every test file or directory. Protect every test file; a model must never be able to edit the tests that judge it. Defaults: --timecap 900, --max-turns 60, --max-tokens 12288, thinking at the model default (the loop has only been measured with thinking on).
 
 ## Box choice
 Prefer rtx for loops because every turn re-sends a growing conversation, which is prefill-heavy; use tesla when rtx is DOWN, LOADING or BUSY. Never escalate to a cloud model; report instead.
@@ -30,10 +31,10 @@ Prefer rtx for loops because every turn re-sends a growing conversation, which i
 
 ## What you must not do
 - Never edit workspace files itself. The only file you write is the spec in the scratch directory.
-- Never commit.
+- Never commit, and never run git checkout, restore, stash or reset in the workspace.
 - Never let the loop touch tests.
 - Never re-probe before each call.
 - If the local result is unusable, report it; do not redo the work yourself.
 
 ## Your report
-The final message has two parts. Part one: the git diff, the test output after the gate, endedBy, and files restored by the gate. Part two, under a heading "Delegation report", a short table with: box, model as probed, flags, approximate tokens in and out, wall clock, and job id.
+The final message has two parts. Part one: the git diff, the test output after the gate, endedBy, any spec file that was already modified at the start, and any file outside the spec's list that changed during the run (left as it is). Part two, under a heading "Delegation report", a short table with: box, model as probed, flags, approximate tokens in and out, wall clock, and job id.
