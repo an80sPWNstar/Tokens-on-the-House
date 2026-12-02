@@ -13,7 +13,7 @@ effort: low
 4. Run the code loop command in the next section in the foreground with a timeout of at least 900000 ms. Pass every file in the spec's file list as --allow-write, so the loop itself refuses any other write. On 2026-09-25 three of three rtx loops that rewrote an 870-line file changed code outside the spec; the allowlist stops that at the tool layer.
 5. Diff-gate: run git status --porcelain again and compare with the saved starting state. Any file that changed and is not in the spec's file list (test-command side effects, for example) is listed in the report. Never restore, check out, stash or reset anything: a file that was already modified at the start holds the user's work, and only the user decides what happens to it.
 6. Re-run the test command yourself after the gate and record the result; the loop's own stage_done is a claim.
-7. Read the loop's endedBy value from its output: stage_done, timecap, test_loop, llm_error, context_full. On timecap or test_loop, reshape the spec once (more facts, fewer files, or split into ordered stages with repeated --spec-file) and retry once. Then stop and report both attempts.
+7. Read the loop's endedBy value from the "ended:" field of its summary line: done, timecap, test_loop, maxturns, stalled, llm_error, context_full or thinking_uncontrollable. If the summary has a "refused:" line, those files were NOT written, whatever the loop's own summary text says; list them in the report. On timecap or test_loop, reshape the spec once (more facts, fewer files, or split into ordered stages with repeated --spec-file) and retry once. Then stop and report both attempts.
 
 ## Inputs
 Task text, the target files, the test command, the workspace path, which box the caller's held probe says is UP, and a scratch directory.
@@ -37,4 +37,4 @@ Prefer rtx for loops because every turn re-sends a growing conversation, which i
 - If the local result is unusable, report it; do not redo the work yourself.
 
 ## Your report
-The final message has two parts. Part one: the git diff, the test output after the gate, endedBy, any spec file that was already modified at the start, and any file outside the spec's list that changed during the run (left as it is). Part two, under a heading "Delegation report", a short table with: box, model as probed, flags, approximate tokens in and out, wall clock, and job id.
+The final message has two parts. Part one: the git diff, the test output after the gate, endedBy, any spec file that was already modified at the start, any file outside the spec's list that changed during the run (left as it is), and any write the loop refused. Part two, under a heading "Delegation report", a short table with: box, model as probed, flags, approximate tokens in and out, wall clock, and job id.

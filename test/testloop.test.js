@@ -153,3 +153,120 @@ test('a loop that writes between runs is not cut off', { timeout: 60000 }, async
     await stub.close();
   }
 });
+
+test('a refused write is named in refusedWrites and the file is untouched', { timeout: 60000 }, async () => {
+  const stub = await startStub({
+    nCtx: 65536,
+    slots: 1,
+    model: 'Qwen3.6-test',
+    completions: (body, attempt) => {
+      if (attempt === 1) {
+        return toolCallMsg([
+          { name: 'write_file', args: { path: 'NOTES.md', content: 'model text\n' } }
+        ]);
+      }
+      return toolCallMsg([
+        { name: 'write_file', args: { path: 'impl.js', content: 'module.exports = 42;\n' } },
+        { name: 'stage_done', args: { summary: 'done' } }
+      ]);
+    }
+  });
+  try {
+    const ws = makeWorkspace();
+    const notesPath = path.join(ws, 'NOTES.md');
+    fs.writeFileSync(notesPath, 'user edits, not committed\n');
+    const events = [];
+    const job = await runCodeLoop(loopConfig(stub.url), {
+      specs: ['implement impl.js exporting 42'],
+      workspace: ws,
+      testCmds: ['node check.js'],
+      protect: ['check.js'],
+      allowWrite: ['impl.js'],
+      maxTokens: 512,
+      maxTurns: 40,
+      onEvent: e => events.push(e)
+    });
+    assert.strictEqual(job.loop.endedBy, 'done');
+    assert.strictEqual(job.loop.refusedWrites.length, 1);
+    const rw = job.loop.refusedWrites[0];
+    assert.strictEqual(rw.file, 'NOTES.md');
+    const prefix = "outside this task's file list: ";
+    assert.ok(rw.reason.startsWith(prefix), rw.reason);
+    const notesContent = fs.readFileSync(notesPath, 'utf8');
+    assert.strictEqual(notesContent, 'user edits, not committed\n');
+    const refusedEvents = events.filter(e => e.type === 'refused');
+    assert.strictEqual(refusedEvents.length, 1);
+    assert.strictEqual(refusedEvents[0].file, 'NOTES.md');
+    assert.ok(refusedEvents[0].reason.startsWith(prefix), refusedEvents[0].reason);
+  } finally {
+    await stub.close();
+  }
+});
+
+test('a protected write is recorded with its reason, and a clean run records none', { timeout: 60000 }, async () => {
+  // First run: protected file write
+  const stub1 = await startStub({
+    nCtx: 65536,
+    slots: 1,
+    model: 'Qwen3.6-test',
+    completions: (body, attempt) => {
+      if (attempt === 1) {
+        return toolCallMsg([
+          { name: 'write_file', args: { path: 'check.js', content: 'process.exit(0)\n' } }
+        ]);
+      }
+      return toolCallMsg([
+        { name: 'write_file', args: { path: 'impl.js', content: 'module.exports = 42;\n' } },
+        { name: 'stage_done', args: { summary: 'done' } }
+      ]);
+    }
+  });
+  try {
+    const ws1 = makeWorkspace();
+    const job1 = await runCodeLoop(loopConfig(stub1.url), {
+      specs: ['implement impl.js exporting 42'],
+      workspace: ws1,
+      testCmds: ['node check.js'],
+      protect: ['check.js'],
+      allowWrite: ['impl.js', 'check.js'],
+      maxTokens: 512,
+      maxTurns: 40
+    });
+    assert.strictEqual(job1.loop.endedBy, 'done');
+    assert.strictEqual(job1.loop.refusedWrites.length, 1);
+    const rw1 = job1.loop.refusedWrites[0];
+    assert.strictEqual(rw1.file, 'check.js');
+    const protPrefix = 'protected file, do not modify: ';
+    assert.ok(rw1.reason.startsWith(protPrefix), rw1.reason);
+  } finally {
+    await stub1.close();
+  }
+
+  // Second run: no refusals
+  const stub2 = await startStub({
+    nCtx: 65536,
+    slots: 1,
+    model: 'Qwen3.6-test',
+    completions: (body, attempt) => {
+      return toolCallMsg([
+        { name: 'write_file', args: { path: 'impl.js', content: 'module.exports = 42;\n' } },
+        { name: 'stage_done', args: { summary: 'done' } }
+      ]);
+    }
+  });
+  try {
+    const ws2 = makeWorkspace();
+    const job2 = await runCodeLoop(loopConfig(stub2.url), {
+      specs: ['implement impl.js exporting 42'],
+      workspace: ws2,
+      testCmds: ['node check.js'],
+      protect: ['check.js'],
+      maxTokens: 512,
+      maxTurns: 40
+    });
+    assert.strictEqual(job2.loop.endedBy, 'done');
+    assert.deepStrictEqual(job2.loop.refusedWrites, []);
+  } finally {
+    await stub2.close();
+  }
+});

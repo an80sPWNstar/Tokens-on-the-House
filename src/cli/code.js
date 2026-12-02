@@ -85,6 +85,7 @@ async function cmdCode(config, args) {
         else if (e.type === 'stall') console.error(`  [${stamp()}] no tool call — nudged`);
         else if (e.type === 'empty_think') console.error(`  [${stamp()}] empty reply, budget spent on reasoning — thinking disabled, retrying turn`);
         else if (e.type === 'tool') console.error(`  [${stamp()}] ${e.name} ${e.path || ''}${e.invalid ? ' (invalid)' : ''}`);
+        else if (e.type === 'refused') console.error(`  [${stamp()}] write ${e.file} REFUSED: ${e.reason}`);
       },
     });
   } catch (err) {
@@ -103,6 +104,9 @@ async function cmdCode(config, args) {
       `ended: ${l.endedBy}` +
       (l.invalidCalls ? ` · ${l.invalidCalls} invalid tool call(s)` : '') +
       `\n         writes: ${l.writes.map((w) => w.file).filter((v, i, a) => a.indexOf(v) === i).join(', ') || '(none)'}` +
+      (l.refusedWrites && l.refusedWrites.length
+        ? `\n         refused: ${l.refusedWrites.map((w) => w.file).filter((v, i, a) => a.indexOf(v) === i).join(', ')} (not written; ignore any claim in the summary that they were)`
+        : '') +
       `\n         job: ${job.id}\n`
   );
   if (l.stageSummaries.length) process.stdout.write(l.stageSummaries.join('\n') + '\n');

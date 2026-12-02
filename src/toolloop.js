@@ -439,6 +439,7 @@ async function runCodeLoopOnce(config, opts, held) {
   const state = {
     stageIdx: 0,
     writes: [],
+    refusedWrites: [],
     testRuns: [],
     stagesCompleted: [],
     stageSummaries: [],
@@ -691,6 +692,15 @@ async function runCodeLoopOnce(config, opts, held) {
       if (fn.name !== 'write_file' && fn.name !== 'run_tests') {
         onEvent({ type: 'tool', name: fn.name, path: args.path, invalid: r.invalid, t: elapsed() });
       }
+      // A refused write is named, not just counted: on 2026-12-02 a model
+      // whose write was refused still told the user it had edited the file.
+      if (fn.name === 'write_file' && r.invalid) {
+        let reason = r.content;
+        try { reason = JSON.parse(r.content).error || r.content; } catch { /* keep raw */ }
+        const refused = { file: String(args.path ?? ''), reason, t: elapsed() };
+        state.refusedWrites.push(refused);
+        onEvent({ type: 'refused', ...refused });
+      }
       messages.push({ role: 'tool', tool_call_id: c.id || '', name: fn.name, content: r.content });
       if (state.idleTestRuns >= END_IDLE_TEST_RUNS) {
         state.endedBy = 'test_loop';
@@ -763,6 +773,7 @@ function snapshot(state) {
     promptTokensLast: state.promptTokensLast,
     invalidCalls: state.invalidCalls,
     writes: state.writes,
+    refusedWrites: state.refusedWrites,
     testRuns: state.testRuns,
     events: state.events,
   };
